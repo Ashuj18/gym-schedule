@@ -1,0 +1,11 @@
+{
+  "name": "Gym Schedule",
+  "short_name": "Gym Schedule",
+  "description": "Your six-day beginner push pull legs workout planner",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d0f14",
+  "theme_color": "#101116",
+  "orientation": "portrait"
+}
