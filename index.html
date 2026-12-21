@@ -74,18 +74,95 @@ function videoFor(name){
 }
 const OWN_GYM_BASE="https://owngym-assets.pages.dev/";
 const exerciseAliases={
-"Machine chest press":["Machine Chest Press","Chest Press"],"Incline dumbbell press":["Incline Dumbbell Press","Incline Dumbbell Bench Press"],"Pec deck fly":["Pec Deck Fly","Machine Chest Fly"],"Cable chest fly":["Cable Chest Fly","Standing Cable Fly"],"Incline push-ups":["Incline Push-Up","Incline Push Up"],"Rope triceps pushdown":["Rope Triceps Pushdown","Triceps Pushdown"],"Lat pulldown":["Lat Pulldown"],"Seated cable row":["Seated Cable Row","Seated Row"],"Single-arm dumbbell row":["Single-Arm Dumbbell Row","One-Arm Dumbbell Row"],"Straight-arm pulldown":["Straight-Arm Pulldown"],"Back extension":["Back Extension"],"Dumbbell hammer curls":["Dumbbell Hammer Curl","Hammer Curl"],"Seated dumbbell shoulder press":["Seated Dumbbell Shoulder Press","Dumbbell Shoulder Press"],"Dumbbell lateral raises":["Dumbbell Lateral Raise","Lateral Raise"],"Reverse pec deck fly":["Reverse Pec Deck Fly","Reverse Fly"],"Dumbbell front raises":["Dumbbell Front Raise","Front Raise"],"Face pulls":["Face Pull"],"Dead bug":["Dead Bug"],"Dumbbell curls":["Dumbbell Curl","Standing Dumbbell Curl"],"Incline dumbbell curls":["Incline Dumbbell Curl","Incline DB Curl"],"Cable biceps curls":["Cable Biceps Curl","Cable Curl"],"Reverse crunch":["Reverse Crunch"],"Cable triceps pushdown":["Triceps Pushdown","Cable Triceps Pushdown"],"Overhead dumbbell triceps extension":["Dumbbell Overhead Triceps Extension","Overhead Triceps Extension"],"Close-grip wall push-ups":["Wall Push-Up","Wall Push Up"],"Bird dog":["Bird Dog"],"Bodyweight squats":["Bodyweight Squat"],"Leg press":["Leg Press"],"Dumbbell Romanian deadlift":["Dumbbell Romanian Deadlift","Romanian Deadlift"],"Seated leg curls":["Seated Leg Curl","Leg Curl"],"Standing calf raises":["Standing Calf Raise"],"Plank":["Plank","High Plank"]
+"Machine chest press":["Machine Chest Press","Chest Press"],
+"Incline dumbbell press":["Incline Dumbbell Bench Press","Incline Dumbbell Press","Dumbbell Incline Bench Press"],
+"Pec deck fly":["Pec Deck Fly","Machine Chest Fly","Butterfly"],
+"Cable chest fly":["Cable Chest Fly","Standing Cable Fly"],
+"Incline push-ups":["Incline Push-Up","Incline Push Up"],
+"Rope triceps pushdown":["Rope Triceps Pushdown","Triceps Pushdown"],
+"Lat pulldown":["Lat Pulldown","Cable Lat Pulldown"],
+"Seated cable row":["Seated Cable Row","Seated Row"],
+"Single-arm dumbbell row":["Single-Arm Dumbbell Row","One-Arm Dumbbell Row","Dumbbell Row"],
+"Straight-arm pulldown":["Straight-Arm Pulldown"],
+"Back extension":["Back Extension"],
+"Dumbbell hammer curls":["Dumbbell Hammer Curl","Hammer Curl"],
+"Seated dumbbell shoulder press":["Seated Dumbbell Shoulder Press","Dumbbell Shoulder Press"],
+"Dumbbell lateral raises":["Dumbbell Lateral Raise","Lateral Raise"],
+"Reverse pec deck fly":["Reverse Pec Deck Fly","Reverse Fly"],
+"Dumbbell front raises":["Dumbbell Front Raise","Front Raise"],
+"Face pulls":["Face Pull"],
+"Dead bug":["Dead Bug"],
+"Dumbbell curls":["Dumbbell Curl","Standing Dumbbell Curl"],
+"Incline dumbbell curls":["Incline Dumbbell Curl","Incline DB Curl"],
+"Cable biceps curls":["Cable Biceps Curl","Cable Curl"],
+"Reverse crunch":["Reverse Crunch"],
+"Cable triceps pushdown":["Triceps Pushdown","Cable Triceps Pushdown"],
+"Overhead dumbbell triceps extension":["Dumbbell Overhead Triceps Extension","Overhead Triceps Extension"],
+"Close-grip wall push-ups":["Wall Push-Up","Wall Push Up"],
+"Bird dog":["Bird Dog"],
+"Bodyweight squats":["Bodyweight Squat","Squat"],
+"Leg press":["Leg Press"],
+"Dumbbell Romanian deadlift":["Dumbbell Romanian Deadlift","Romanian Deadlift"],
+"Seated leg curls":["Seated Leg Curl","Leg Curl"],
+"Standing calf raises":["Standing Calf Raise","Calf Raise"],
+"Plank":["Plank","High Plank"]
 };
 let ownGymExercises=null;
-const ownGymReady=fetch(OWN_GYM_BASE+"exercises.json").then(r=>{if(!r.ok)throw new Error("Exercise library unavailable");return r.json()}).then(data=>ownGymExercises=data.exercises).catch(()=>null);
-function normalizeExerciseName(s){return s.toLowerCase().replace(/[^a-z0-9]/g,"")}
+const ownGymReady=fetch(OWN_GYM_BASE+"exercises.json",{cache:"no-cache"})
+ .then(r=>{if(!r.ok)throw new Error("Exercise library unavailable");return r.json()})
+ .then(data=>{if(!Array.isArray(data.exercises))throw new Error("Unexpected exercise catalogue");ownGymExercises=data.exercises;return ownGymExercises})
+ .catch(()=>null);
+function normalizeExerciseName(s){return String(s||"").toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]/g,"")}
+function exerciseGroupFor(name){
+ const n=name.toLowerCase();
+ if(/chest|push|pec deck|fly/.test(n))return "chest";
+ if(/lat|row|pulldown|back extension/.test(n))return "back";
+ if(/shoulder|lateral raise|front raise|face pull|reverse pec/.test(n))return "shoulders";
+ if(/bicep|curl/.test(n))return "biceps";
+ if(/tricep|pushdown|overhead.*extension/.test(n))return "triceps";
+ if(/dead bug|plank|crunch|bird dog/.test(n))return "abdomen";
+ if(/squat|leg press|leg extension/.test(n))return "quads";
+ if(/romanian deadlift|leg curl/.test(n))return "hamstrings";
+ if(/calf/.test(n))return "calves";
+ return "";
+}
+function exerciseEquipmentFor(name){
+ const n=name.toLowerCase();
+ if(/dumbbell/.test(n))return "dumbbell";
+ if(/cable|pulldown|pushdown|face pull/.test(n))return "cable";
+ if(/machine|pec deck|leg press|leg curl|leg extension/.test(n))return "machine";
+ if(/bodyweight|wall push|plank|dead bug|reverse crunch|bird dog|squat/.test(n))return "bodyweight";
+ return "";
+}
 function findOwnGymExercise(name){
  if(!ownGymExercises)return null;
- const wanted=exerciseAliases[name]||[name];
- for(const candidate of wanted){
+ const list=ownGymExercises, norm=normalizeExerciseName(name);
+ const candidates=exerciseAliases[name]||[name];
+ for(const candidate of candidates){
   const n=normalizeExerciseName(candidate);
-  const match=ownGymExercises.find(e=>normalizeExerciseName(e.name)===n||(e.aliases||[]).some(a=>normalizeExerciseName(a)===n));
-  if(match)return match;
+  const exact=list.find(e=>normalizeExerciseName(e.name)===n);
+  if(exact)return exact;
+  const alias=list.find(e=>(e.aliases||[]).some(a=>normalizeExerciseName(a)===n));
+  if(alias)return alias;
+ }
+ const tokens=norm.match(/[a-z]+/g)||[];
+ const group=exerciseGroupFor(name),equipment=exerciseEquipmentFor(name);
+ let best=null,bestScore=0;
+ for(const e of list){
+  const en=normalizeExerciseName(e.name);
+  const et=en.match(/[a-z]+/g)||[];
+  const shared=tokens.filter(t=>et.includes(t)&&t.length>2).length;
+  let score=shared/Math.max(tokens.filter(t=>t.length>2).length,1);
+  if(group&&e.group===group)score+=0.24;
+  if(equipment&&e.equipment===equipment)score+=0.12;
+  if(e.level==="beginner")score+=0.02;
+  if(score>bestScore){bestScore=score;best=e}
+ }
+ if(best&&bestScore>=0.35)return best;
+ if(group){
+  const sameGroup=list.filter(e=>e.group===group&&e.media&&(e.media.gifs?.female||e.media.gifs?.male||e.media.pictures?.length));
+  const sameEquipment=sameGroup.find(e=>equipment&&e.equipment===equipment);
+  return sameEquipment||sameGroup[0]||null;
  }
  return null;
 }
@@ -93,17 +170,25 @@ function attachExerciseMedia(){
  ownGymReady.then(()=>{
   document.querySelectorAll("#exerciseList article").forEach(card=>{
    const name=card.querySelector("h3")?.textContent;
-   const exercise=findOwnGymExercise(name);
    const holder=card.querySelector(".exercise-visual");
    if(!holder)return;
-   const path=exercise?.media?.gifs?.female||exercise?.media?.gifs?.male||exercise?.media?.pictures?.[0];
-   if(!path){holder.innerHTML='<div class="image-fallback">Clear visual guide not available for this exercise yet.</div>';return;}
-   const img=document.createElement("img");
-   img.src=OWN_GYM_BASE+path;
-   img.alt=name+" exercise movement demonstration";
-   img.loading="lazy";
-   img.onerror=()=>{holder.innerHTML='<div class="image-fallback">Exercise visual could not be loaded.</div>'};
-   holder.replaceChildren(img);
+   const exercise=findOwnGymExercise(name);
+   if(!exercise){holder.innerHTML='<div class="image-fallback">Exercise visual is unavailable right now. Use the tutorial link below.</div>';return}
+   const media=exercise.media||{};
+   const gif=media.gifs?.female||media.gifs?.male;
+   const picture=media.pictures?.[0];
+   const showPicture=()=>{
+    if(!picture){holder.innerHTML='<div class="image-fallback">No picture is available for this movement yet. Use the tutorial link below.</div>';return}
+    const img=document.createElement("img");
+    img.src=OWN_GYM_BASE+picture;img.alt=name+" exercise start position";img.loading="lazy";
+    img.onerror=()=>{holder.innerHTML='<div class="image-fallback">Exercise image could not be loaded. Use the tutorial link below.</div>'};
+    holder.replaceChildren(img);
+   };
+   if(gif){
+    const img=document.createElement("img");
+    img.src=OWN_GYM_BASE+gif;img.alt=name+" animated exercise demonstration";img.loading="lazy";
+    img.onerror=showPicture;holder.replaceChildren(img);
+   }else showPicture();
   });
  });
 }
