@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101116"><meta name="description" content="Your six-day beginner push pull legs workout planner">
+<meta name="theme-color" content="#101116"><meta name="description" content="Your six-day beginner body-part workout planner">
 <link rel="manifest" href="./manifest.json">
 <title>Gym Schedule</title>
 <style>
@@ -12,7 +12,7 @@ main{max-width:720px;margin:auto;padding:18px 16px 100px}.top{display:flex;justi
 </style></head><body><main>
 <header class="top"><div class="brand">GYM<span>.</span>SCHEDULE</div><div class="date" id="todayDate"></div></header>
 <section id="homeView">
-<div class="hero"><div class="eyebrow">Your training plan</div><h1 id="workoutTitle">Today's workout</h1><p id="workoutSubtitle">Stay consistent. Get stronger.</p><div class="progress"><i id="progressBar"></i></div><div class="date" id="progressText">0 of 0 exercises completed</div></div>
+<div class="hero"><div class="eyebrow">Your body-part training plan</div><h1 id="workoutTitle">Today's workout</h1><p id="workoutSubtitle">Stay consistent. Get stronger.</p><div class="progress"><i id="progressBar"></i></div><div class="date" id="progressText">0 of 0 exercises completed</div></div>
 <div class="stats"><div class="stat"><b id="streak">0</b><small>DAY STREAK</small></div><div class="stat"><b id="weeklyCount">0/6</b><small>THIS WEEK</small></div><div class="stat"><b id="totalCount">0</b><small>COMPLETED</small></div></div>
 <div class="section"><h2 id="listHeading">Today's exercises</h2><span class="muted" id="duration">Beginner • 45–60 min</span></div>
 <div id="exerciseList"></div>
@@ -24,13 +24,14 @@ main{max-width:720px;margin:auto;padding:18px 16px 100px}.top{display:flex;justi
 </main><nav class="tabs"><button class="active" data-tab="home">⌂<br>Today</button><button data-tab="timer">◷<br>Timer</button><button data-tab="progress">▥<br>Progress</button></nav><div class="toast" id="toast"></div>
 <script>
 const plans=[
-{name:"Push A",focus:"Chest • Shoulders • Triceps",items:[["Push-ups","3 × 8–12","Chest, shoulders and triceps. Keep your body in a straight line; use knees or an incline if needed.","💪"],["Dumbbell shoulder press","3 × 10","Press overhead without arching your lower back.","🏋️"],["Dumbbell chest press","3 × 10","Lower slowly until elbows are just below the bench line, then press.","🏋️"],["Lateral raises","2 × 12","Raise light dumbbells out to your sides with a soft elbow bend.","🙌"],["Triceps extensions","2 × 12","Keep elbows close to your head and extend without swinging.","💪"]]},
-{name:"Pull A",focus:"Back • Rear delts • Biceps",items:[["Lat pulldown","3 × 10","Pull the bar toward your upper chest; avoid leaning far back.","🧗"],["Seated cable row","3 × 10","Pull toward your waist and squeeze shoulder blades gently.","🚣"],["Dumbbell row","2 × 10 each","Support yourself with one hand and pull elbow toward hip.","🏋️"],["Face pulls","2 × 12","Pull rope toward face with elbows high; use light resistance.","↔️"],["Dumbbell curls","2 × 12","Keep elbows by your sides and lower slowly.","💪"]]},
-{name:"Legs A",focus:"Quads • Hamstrings • Glutes • Calves",items:[["Bodyweight squats","3 × 12","Sit hips back and down; keep knees tracking in line with toes.","🦵"],["Leg press","3 × 10","Lower under control; do not lock knees at the top.","🏋️"],["Dumbbell Romanian deadlift","3 × 10","Hinge at hips with a neutral back and slight knee bend.","🏋️"],["Leg curls","2 × 12","Curl smoothly without lifting your hips.","🦿"],["Standing calf raises","3 × 15","Rise onto toes, pause, and lower through full range.","🦶"]]},
-{name:"Push B",focus:"Chest • Shoulders • Triceps",items:[["Incline push-ups","3 × 10","Use a stable bench or counter; keep your trunk braced.","💪"],["Incline dumbbell press","3 × 10","Press up and slightly inward; lower slowly.","🏋️"],["Arnold press","2 × 10","Rotate palms as you press; keep movement controlled.","🏋️"],["Lateral raises","3 × 12","Use light weights and avoid shrugging.","🙌"],["Triceps pushdown","2 × 12","Pin elbows to your sides and extend fully.","💪"]]},
-{name:"Pull B",focus:"Back • Rear delts • Biceps",items:[["Assisted pull-ups","3 × 6–8","Use assistance and move without swinging.","🧗"],["Chest-supported row","3 × 10","Keep chest supported and pull elbows back.","🚣"],["Straight-arm pulldown","2 × 12","Keep arms nearly straight and pull bar to thighs.","↘️"],["Reverse fly","2 × 12","Move arms out wide with light weights; avoid momentum.","🪽"],["Hammer curls","2 × 12","Keep palms facing each other and wrists neutral.","💪"]]},
-{name:"Legs B",focus:"Quads • Hamstrings • Glutes • Core",items:[["Goblet squats","3 × 10","Hold one dumbbell at chest and squat with control.","🦵"],["Reverse lunges","2 × 10 each","Step back and lower gently; hold support if balance is hard.","🚶"],["Hip thrusts","3 × 12","Drive through heels and squeeze glutes at the top.","🍑"],["Leg extensions","2 × 12","Extend smoothly; avoid kicking or locking hard.","🦿"],["Plank","3 × 20–30 sec","Brace your core and keep hips level.","🧘"]]}
-];
+{name:"Chest Day",focus:"Chest",items:[["Machine chest press","3 × 10","Set the handles around mid-chest. Press smoothly without locking your elbows, then return slowly."],["Incline dumbbell press","3 × 10","Keep shoulder blades gently back, lower dumbbells beside your upper chest, then press up."],["Pec deck fly","2 × 12","Keep a soft bend in your elbows. Bring the pads together without letting your shoulders roll forward."],["Cable chest fly","2 × 12","Stand tall, bring hands together in front of your chest, and control the return."],["Incline push-ups","2 × 8–10","Use a stable bench or wall. Keep your body straight and lower your chest toward the support."]]},
+{name:"Back Day",focus:"Back",items:[["Lat pulldown","3 × 10","Pull the bar toward your upper chest; avoid leaning far back."],["Seated cable row","3 × 10","Pull toward your waist and squeeze shoulder blades gently."],["Single-arm dumbbell row","2 × 10 each","Support yourself with one hand and pull your elbow toward your hip."],["Straight-arm pulldown","2 × 12","Keep arms nearly straight and pull the bar down toward your thighs."],["Back extension","2 × 10","Move only through a comfortable range and avoid over-arching your lower back."]]},
+{name:"Shoulder Day",focus:"Shoulders",items:[["Seated dumbbell shoulder press","3 × 10","Press overhead without arching your lower back. Use a light weight."],["Dumbbell lateral raises","3 × 12","Raise light dumbbells out to your sides with a soft elbow bend; avoid shrugging."],["Reverse pec deck fly","2 × 12","Open your arms smoothly and squeeze the back of your shoulders gently."],["Dumbbell front raises","2 × 10","Raise weights to about shoulder height without swinging."],["Face pulls","2 × 12","Pull the rope toward face level with elbows out; use light resistance."]]},
+{name:"Biceps Day",focus:"Biceps",items:[["Dumbbell curls","3 × 10–12","Keep elbows by your sides and lower the weights slowly."],["Hammer curls","3 × 10","Keep palms facing each other and wrists neutral."],["Incline dumbbell curls","2 × 10","Keep upper arms still and curl without swinging."],["Cable biceps curls","2 × 12","Keep elbows close to your sides and control the return."]]},
+{name:"Triceps Day",focus:"Triceps",items:[["Cable triceps pushdown","3 × 10–12","Pin elbows to your sides and extend your arms without leaning on the cable."],["Overhead dumbbell triceps extension","3 × 10","Keep elbows pointing forward and lower the weight behind your head carefully."],["Rope triceps pushdown","2 × 12","Separate the rope slightly at the bottom while keeping elbows fixed."],["Close-grip wall push-ups","2 × 8–10","Keep elbows close to your body and use a wall or stable elevated surface."]]},
+{name:"Leg Day",focus:"Quads • Hamstrings • Glutes • Calves",items:[["Bodyweight squats","3 × 12","Sit hips back and down; keep knees tracking in line with toes."],["Leg press","3 × 10","Lower under control; do not lock knees at the top."],["Dumbbell Romanian deadlift","3 × 10","Hinge at hips with a neutral back and slight knee bend."],["Seated leg curls","2 × 12","Curl smoothly without lifting your hips."],["Standing calf raises","3 × 15","Rise onto toes, pause, and lower through a comfortable full range."]]},
+{name:"Abs & Core Day",focus:"Abdominals • Core stability",items:[["Dead bug","3 × 8 each side","Keep your lower back gently against the floor while extending opposite arm and leg."],["Plank","3 × 20–30 sec","Brace your abdomen and keep your hips level; stop before your lower back sags."],["Reverse crunch","2 × 10","Curl your pelvis gently off the floor; avoid swinging your legs."],["Bird dog","2 × 10 each side","Reach opposite arm and leg while keeping your trunk steady."],["Bicycle crunch","2 × 10 each side","Rotate your ribs toward the opposite knee slowly; do not pull your neck."]]}
+
 const dayNames=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 const dayPlan={1:0,2:1,3:2,4:3,5:4,6:5};
 const key="gymScheduleV1";let state=JSON.parse(localStorage.getItem(key)||'{"checks":{},"done":{},"timer":90}');
@@ -74,35 +75,39 @@ function videoFor(name){
 }
 const OWN_GYM_BASE="https://owngym-assets.pages.dev/";
 const exerciseAliases={
-"Push-ups":["Push-up","Push Up"],
-"Dumbbell shoulder press":["Dumbbell Shoulder Press","Single-Arm Dumbbell Shoulder Press"],
-"Dumbbell chest press":["Dumbbell Bench Press"],
-"Lateral raises":["Dumbbell Lateral Raise","Lateral Raise"],
-"Triceps extensions":["Overhead Triceps Extension","Triceps Extension"],
+"Machine chest press":["Machine Chest Press","Chest Press"],
+"Incline dumbbell press":["Incline Dumbbell Press","Incline Dumbbell Bench Press"],
+"Pec deck fly":["Pec Deck Fly","Machine Chest Fly"],
+"Cable chest fly":["Cable Chest Fly","Standing Cable Fly"],
+"Incline push-ups":["Incline Push-Up","Incline Push Up"],
 "Lat pulldown":["Lat Pulldown"],
 "Seated cable row":["Seated Cable Row","Seated Row"],
-"Dumbbell row":["One-Arm Dumbbell Row","Dumbbell Row"],
+"Single-arm dumbbell row":["Single-Arm Dumbbell Row","One-Arm Dumbbell Row"],
+"Straight-arm pulldown":["Straight-Arm Pulldown"],
+"Back extension":["Back Extension"],
+"Seated dumbbell shoulder press":["Seated Dumbbell Shoulder Press","Dumbbell Shoulder Press"],
+"Dumbbell lateral raises":["Dumbbell Lateral Raise","Lateral Raise"],
+"Reverse pec deck fly":["Reverse Pec Deck Fly","Reverse Fly"],
+"Dumbbell front raises":["Dumbbell Front Raise","Front Raise"],
 "Face pulls":["Face Pull"],
-"Dumbbell curls":["Seated Dumbbell Curl","Dumbbell Curl"],
+"Dumbbell curls":["Dumbbell Curl","Standing Dumbbell Curl"],
+"Hammer curls":["Dumbbell Hammer Curl","Hammer Curl"],
+"Incline dumbbell curls":["Incline Dumbbell Curl","Incline DB Curl"],
+"Cable biceps curls":["Cable Biceps Curl","Cable Curl"],
+"Cable triceps pushdown":["Triceps Pushdown","Cable Triceps Pushdown"],
+"Overhead dumbbell triceps extension":["Dumbbell Overhead Triceps Extension","Overhead Triceps Extension"],
+"Rope triceps pushdown":["Rope Triceps Pushdown","Triceps Pushdown"],
+"Close-grip wall push-ups":["Wall Push-Up","Wall Push Up"],
 "Bodyweight squats":["Bodyweight Squat"],
 "Leg press":["Leg Press"],
 "Dumbbell Romanian deadlift":["Dumbbell Romanian Deadlift","Romanian Deadlift"],
-"Leg curls":["Seated Leg Curl","Leg Curl"],
-"Standing calf raises":["Bodyweight Standing Calf Raise","Standing Calf Raise"],
-"Incline push-ups":["Incline Push-up","Incline Push Up"],
-"Incline dumbbell press":["Incline Dumbbell Bench Press","Incline Dumbbell Press"],
-"Arnold press":["Dumbbell Arnold Press","Arnold Press"],
-"Triceps pushdown":["Triceps Pushdown","Cable Triceps Pushdown"],
-"Assisted pull-ups":["Assisted Pull-up","Assisted Pull Up"],
-"Chest-supported row":["Chest-Supported Dumbbell Row","Chest Supported Row"],
-"Straight-arm pulldown":["Straight-Arm Pulldown"],
-"Reverse fly":["Dumbbell Reverse Fly","Reverse Fly"],
-"Hammer curls":["Dumbbell Hammer Curl","Hammer Curl"],
-"Goblet squats":["Dumbbell Goblet Squat","Goblet Squat"],
-"Reverse lunges":["Bodyweight Reverse Lunge","Reverse Lunge"],
-"Hip thrusts":["Hip Thrust","Barbell Hip Thrust"],
-"Leg extensions":["Leg Extension"],
-"Plank":["Plank","High Plank"]
+"Seated leg curls":["Seated Leg Curl","Leg Curl"],
+"Standing calf raises":["Standing Calf Raise"],
+"Dead bug":["Dead Bug"],
+"Plank":["Plank","High Plank"],
+"Reverse crunch":["Reverse Crunch"],
+"Bird dog":["Bird Dog"],
+"Bicycle crunch":["Bicycle Crunch"]
 };
 let ownGymExercises=null;
 const ownGymReady=fetch(OWN_GYM_BASE+"exercises.json").then(r=>{if(!r.ok)throw new Error("Exercise library unavailable");return r.json()}).then(data=>ownGymExercises=data.exercises).catch(()=>null);
